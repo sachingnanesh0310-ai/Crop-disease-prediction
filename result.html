@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+<section class="result-card">
+    <img src="{{ image_path }}" alt="Uploaded leaf" class="result-image">
+
+    <div class="result-details">
+        <h2>{{ info.display_name }}</h2>
+        <p class="confidence">Confidence: <strong>{{ confidence }}%</strong></p>
+
+        <h3>Description</h3>
+        <p>{{ info.description }}</p>
+
+        <h3>Causes</h3>
+        <p>{{ info.causes }}</p>
+
+        <h3>Prevention</h3>
+        <ul>
+            {% for tip in info.prevention %}
+            <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Recommended Treatment</h3>
+        <p>{{ info.treatment }}</p>
+    </div>
+</section>
+
+<a href="{{ url_for('index') }}" class="btn-secondary">Check another image</a>
+{% endblock %}

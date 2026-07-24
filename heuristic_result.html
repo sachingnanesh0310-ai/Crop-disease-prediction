@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Leaf Health Check{% endblock %}
+
+{% block content %}
+<section class="result-card">
+    <img src="{{ image_path }}" alt="Uploaded leaf" class="result-image">
+
+    <div class="result-details">
+        {% if not result.leaf_detected %}
+            <h2 class="verdict verdict-unknown">{{ result.verdict }}</h2>
+            <p>{{ result.note }}</p>
+        {% else %}
+            <h2 class="verdict {{ 'verdict-healthy' if result.is_healthy else 'verdict-affected' }}">
+                {% if result.is_healthy %}✅{% else %}⚠️{% endif %} {{ result.verdict }}
+            </h2>
+
+            <p class="confidence">
+                Affected leaf area (estimated): <strong>{{ result.affected_percentage }}%</strong>
+            </p>
+
+            <p>{{ result.note }}</p>
+
+            {% if not result.is_healthy %}
+            <h3>What to do next</h3>
+            <ul>
+                <li>Isolate or closely monitor the affected plant</li>
+                <li>Avoid overhead watering, which spreads many fungal diseases</li>
+                <li>Remove visibly damaged leaves if the spread is limited</li>
+                <li>Consult a local agricultural expert for confirmation and treatment</li>
+            </ul>
+            {% endif %}
+        {% endif %}
+
+        <div class="notice-box">
+            <strong>About this result:</strong> this is a preliminary,
+            color-based check (not the trained AI model yet), so it can
+            tell you whether the leaf <em>looks</em> healthy or affected,
+            but not the specific disease name. Full disease identification
+            will be available once the CNN model (Phase 2) is trained.
+        </div>
+    </div>
+</section>
+
+<a href="{{ url_for('index') }}" class="btn-secondary">Check another image</a>
+{% endblock %}

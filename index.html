@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Leaf Image{% endblock %}
+
+{% block content %}
+<section class="upload-card">
+    <h2>Upload a Leaf Image</h2>
+    <p>Supported formats: JPG, PNG (max 5MB)</p>
+
+    <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data" id="upload-form">
+        <label for="leaf_image" class="upload-drop">
+            <span id="upload-label-text">Click to choose an image, or drag one here</span>
+            <input type="file" name="leaf_image" id="leaf_image" accept=".jpg,.jpeg,.png" required>
+        </label>
+
+        <img id="preview" src="" alt="" style="display:none;">
+
+        <button type="submit" class="btn-primary">Predict Disease</button>
+    </form>
+</section>
+
+<section class="info-card">
+    <h3>How it works</h3>
+    <ol>
+        <li>Upload a clear photo of a single leaf</li>
+        <li>The image is preprocessed and passed to a trained CNN model</li>
+        <li>The predicted disease, confidence score, and treatment advice are shown</li>
+    </ol>
+</section>
+{% endblock %}

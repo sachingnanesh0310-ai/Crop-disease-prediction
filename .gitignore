@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Dataset (too large for git; document how to obtain instead)
+dataset/raw/
+dataset/train/
+dataset/validation/
+dataset/test/
+
+# Trained model artifacts
+models/*.keras
+models/*.h5
+models/training_history.json
+models/confusion_matrix.png
+
+# Uploaded images at runtime
+static/uploads/*
+!static/uploads/.gitkeep
+
+# OS/editor
+.DS_Store
+.vscode/
